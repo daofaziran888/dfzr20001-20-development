@@ -20,6 +20,7 @@ from app.services.shipment import ShipmentService
 from app.services.sample import SampleService
 from app.services.defect import DefectService
 from app.services.audit import AuditService
+from app.services.oven import oven_service
 
 SERVICES: dict[str, BaseModuleService] = {
     "tea_garden": TeaGardenService(),

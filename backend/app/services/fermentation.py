@@ -8,7 +8,9 @@ class FermentationService(BaseModuleService):
     MODULE = "fermentation"
     ENTITY = "发酵记录"
     OPERATION_TERM = "记录发酵"
-    LIST_FIELDS = ["环境温度", "环境湿度", "堆高尺寸", "翻堆间隔", "登记编号", "负责人", "生效版本", "备注说明"]
+    LIST_FIELDS = ["环境温度", "环境湿度", "堆高尺寸", "翻堆间隔",
+                   "批次号", "茶类", "班组", "待出料重量",
+                   "登记编号", "负责人", "生效版本", "备注说明"]
     REQUIRED_FIELDS = ["环境温度", "环境湿度", "堆高尺寸"]
     STATUS_ORDER = ["草稿", "待确认", "已确认", "已撤回"]
     ACTION_RULES = {"记录发酵": "已确认", "提交确认": "待确认", "撤回记录": "已撤回"}

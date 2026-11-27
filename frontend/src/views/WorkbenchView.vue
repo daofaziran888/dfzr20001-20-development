@@ -6,6 +6,10 @@
         <p class="page-desc">{{ meta.desc }}</p>
       </div>
       <div class="page-actions">
+        <button v-if="meta.key === 'fermentation'" class="btn oven-entry" type="button"
+          data-testid="oven-board-entry" @click="goOvenBoard">
+          炉位接料（筛选空炉/发酵出料）
+        </button>
         <button class="btn primary" data-testid="open-create" type="button" @click="openCreate">
           登记{{ meta.entity }}
         </button>
@@ -99,6 +103,15 @@
               type="button"
               @click="viewUpstream(row)" title="查看上游工序">
               查看上游
+            </button>
+            <button
+              v-if="meta.key === 'fermentation' && row.status === '已确认'"
+              class="link oven-link"
+              type="button"
+              :data-testid="`oven-entry-${row.id}`"
+              @click="goOvenBoardForRow(row)"
+              title="为该发酵批筛选空炉并提交出料">
+              炉位接料
             </button>
           </td>
         </tr>
@@ -280,6 +293,15 @@ function viewUpstream(row: EntryRow) {
   }
 }
 
+function goOvenBoard() {
+  void router.push({ name: 'oven-board' })
+}
+
+function goOvenBoardForRow(row: EntryRow) {
+  // 把发酵记录ID带给炉位看板，落地即可按这批茶筛选空炉
+  void router.push({ name: 'oven-board', query: { fermentation_id: String(row.id) } })
+}
+
 onMounted(reload)
 </script>
 
@@ -371,5 +393,26 @@ onMounted(reload)
 .trace-link:hover, .upstream-link:hover {
   background: #27ae60;
   color: white !important;
+}
+.oven-link {
+  color: #d35400 !important;
+  margin-left: 6px;
+  padding: 2px 6px;
+  font-size: 11px;
+  border: 1px solid #d35400;
+  border-radius: 3px;
+  text-decoration: none;
+  cursor: pointer;
+}
+.oven-link:hover {
+  background: #d35400;
+  color: white !important;
+}
+.oven-entry {
+  border-color: #d35400;
+  color: #d35400;
+}
+.oven-entry:hover {
+  background: #fef5ef;
 }
 </style>
